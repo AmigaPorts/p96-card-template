@@ -10,7 +10,7 @@ MiniGL, GLES2 and GLES3 own their public APIs and context state. Driver code own
 | Intel | `intelgfx.card` exports its own 3D interface. The GLES2 integration is in development. |
 | Raspberry Pi | The existing GLES backends use VideoCore directly. They can continue to do so while the PC adapters are developed. |
 
-The files here define a **draft** shared ABI. On Intel hardware, a test provider passed board selection, context lifetime, queued clears and GPU presentation. The production card and frontend adapters are still in development.
+`rtg3d.library` defines the **draft** shared ABI. On Intel hardware, a test provider passed board selection, context lifetime, queued clears and GPU presentation. The production card and frontend adapters are still in development.
 
 ## Board selection and lifetime
 
@@ -21,7 +21,7 @@ The files here define a **draft** shared ABI. On Intel hardware, a test provider
 
 ## ABI and submission
 
-[`rtg3d_lib.sfd`](../sfd/rtg3d_lib.sfd) defines the Exec library vectors for registration, withdrawal, open and close. [`driver.h`](../include/rtg3d/driver.h) defines the card callback table. The entry points use the generated 68k register ABI. Callback pointers use the ordinary m68k C stack ABI. The production card vectors for Picasso96 and the public MiniGL and GLES SFDs retain their existing layouts.
+[`rtg3d_lib.sfd`](https://github.com/AmigaPorts/rtg3d.library/blob/main/sfd/rtg3d_lib.sfd) defines the Exec library vectors for registration, withdrawal, open and close. [`driver.h`](https://github.com/AmigaPorts/rtg3d.library/blob/main/include/rtg3d/driver.h) defines the card callback table. The entry points use the generated 68k register ABI. Callback pointers use the ordinary m68k C stack ABI. The production card vectors for Picasso96 and the public MiniGL and GLES SFDs retain their existing layouts.
 
 Initialize `size` fields to the structure size the caller knows and set each `abiVersion` to the requested major ABI. Receivers validate the required prefix before access. Add optional operations at the end of the table and declare corresponding capability bits. Incompatible changes require a new major ABI. Handles are scoped to a binding. Zero is reserved for absent resources and fences.
 
@@ -31,4 +31,4 @@ Initialize `size` fields to the structure size the caller knows and set each `ab
 - **Synchronization.** A successful nonempty submission receives a fence and may return while the GPU is running. Preserve command and upload order within the binding. Use explicit waits for CPU-visible readback and completion dependencies. On submit, `RTG3D_BUSY` means the whole batch can be retried. On poll, it means the fence is pending. Once work is accepted, a later execution failure is a device error. Never replay partially executed commands.
 - **Default target and presentation.** A null draw or clear target selects the context's drawable. Source handle zero presents that drawable. Queue same-board presentation after the supplied fence and return a completion fence. Use the card's presentation path to move or display GPU pixels. Reject a destination owned by another card.
 
-Update the SFD, header and this document together when the interface changes. Verify generated library-vector offsets and exercise a rendered frame through each adapted frontend on hardware.
+Update the SFD and header in `rtg3d.library` and keep this guide in sync when the interface changes. Verify generated library-vector offsets and exercise a rendered frame through each adapted frontend on hardware.

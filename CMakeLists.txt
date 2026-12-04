@@ -11,8 +11,11 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     set(CMAKE_INSTALL_PREFIX "${CMAKE_SOURCE_DIR}/install" CACHE PATH "Install path" FORCE)
 endif()
 
-sfdc(sfd/rtg3d_lib.sfd)
-target_include_directories(rtg3d INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+if(NOT TARGET rtg3d)
+    CPMGetPackage(rtg3d.library)
+endif()
+
+sfdc(sfd/examplecard_lib.sfd)
 
 add_executable(example.card
     src/main.c
@@ -31,17 +34,16 @@ set_property(TARGET example.card APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_S
 target_link_options(example.card PRIVATE -m68020 -nostdlib -nostartfiles -s
     "-Wl,-T${CMAKE_CURRENT_SOURCE_DIR}/ldscript.lds"
     "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/example.card.map")
-target_link_libraries(example.card PRIVATE rtg3d gcc)
+target_link_libraries(example.card PRIVATE examplecard rtg3d gcc)
 
 check_rom(example.card example.card)
 
 enable_testing()
-add_test(NAME rtg3d_abi COMMAND "${CMAKE_COMMAND}"
-    "-DRTG3D_PRAGMAS=${CMAKE_CURRENT_BINARY_DIR}/include/pragmas/rtg3d_pragmas.h"
+add_test(NAME examplecard_abi COMMAND "${CMAKE_COMMAND}"
+    "-DCARD_PRAGMAS=${CMAKE_CURRENT_BINARY_DIR}/include/pragmas/examplecard_pragmas.h"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_abi.cmake")
 
-install(FILES include/rtg3d/driver.h DESTINATION include/rtg3d)
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/include/" DESTINATION include)
-install(FILES sfd/rtg3d_lib.sfd DESTINATION sfd)
+install(FILES sfd/examplecard_lib.sfd DESTINATION sfd)
 install(FILES README.md LICENSE DESTINATION .)
 install(FILES docs/driver-interface.md DESTINATION docs)

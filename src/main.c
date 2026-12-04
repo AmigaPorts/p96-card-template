@@ -80,18 +80,22 @@ static ULONG reserved(void)
     return 0;
 }
 
-static BOOL findCard(struct BoardInfo* board asm("a0"), struct CardBase* card asm("a6"))
+static BOOL findCard(struct BoardInfo* board asm("a0"), char** toolTypes asm("a1"),
+    struct CardBase* card asm("a6"))
 {
     (void)board;
+    (void)toolTypes;
     (void)card;
 
     // Claim a supported board through pcie.library and fill in its memory aperture.
     return FALSE;
 }
 
-static BOOL initCard(struct BoardInfo* board asm("a0"), struct CardBase* card asm("a6"))
+static BOOL initCard(struct BoardInfo* board asm("a0"), char** toolTypes asm("a1"),
+    struct CardBase* card asm("a6"))
 {
     (void)board;
+    (void)toolTypes;
     (void)card;
 
     // Install the board's Picasso96 callbacks before publishing the 3D provider.
