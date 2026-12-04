@@ -50,6 +50,7 @@ struct RTG3DOpenInfo {
     ULONG abiVersion;
     struct BitMap* bitmap;
     ULONG modeID;
+    ULONG drawableWidth, drawableHeight;
 };
 
 struct RTG3DCaps {
