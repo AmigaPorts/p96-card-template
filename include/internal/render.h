@@ -13,7 +13,8 @@ struct RenderRegistration {
 };
 
 LONG publishRenderProvider(struct ExecBase* SysBase, struct RenderRegistration* registration,
-    CONST_STRPTR cardName, APTR boardMemoryBase, APTR board, const struct RTG3DOperations* operations);
+    CONST_STRPTR cardName, APTR boardMemoryBase, ULONG boardNumber, APTR board,
+    const struct RTG3DOperations* operations);
 LONG withdrawRenderProvider(struct ExecBase* SysBase, struct RenderRegistration* registration);
 
 #endif

@@ -6,7 +6,8 @@
 #include <proto/rtg3d.h>
 
 LONG publishRenderProvider(struct ExecBase* SysBase, struct RenderRegistration* registration,
-    CONST_STRPTR cardName, APTR boardMemoryBase, APTR board, const struct RTG3DOperations* operations)
+    CONST_STRPTR cardName, APTR boardMemoryBase, ULONG boardNumber, APTR board,
+    const struct RTG3DOperations* operations)
 {
     if (registration->registry || !cardName || !boardMemoryBase || !operations ||
         operations->size < sizeof(*operations) || operations->abiVersion != RTG3D_ABI_VERSION) {
@@ -25,6 +26,7 @@ LONG publishRenderProvider(struct ExecBase* SysBase, struct RenderRegistration* 
     registration->provider.boardMemoryBase = boardMemoryBase;
     registration->provider.board = board;
     registration->provider.operations = operations;
+    registration->provider.boardNumber = boardNumber;
 
     LONG status = RTG3DRegisterProvider(&registration->provider);
 

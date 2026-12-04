@@ -5,6 +5,7 @@
 #include <exec/types.h>
 
 #define RTG3D_ABI_VERSION 1
+#define RTG3D_BOARD_UNKNOWN 0xffffffffUL
 
 #define RTG3D_OK 0
 #define RTG3D_UNSUPPORTED (-1)
@@ -91,11 +92,18 @@ struct RTG3DShaderSource {
     const char* source;
 };
 
+struct RTG3DAttribBinding {
+    const char* name;
+    ULONG location;
+};
+
 struct RTG3DProgramInfo {
     ULONG size;
     ULONG sourceCount;
     const struct RTG3DShaderSource* sources;
     ULONG glslVersion;
+    ULONG attribBindingCount;
+    const struct RTG3DAttribBinding* attribBindings;
 };
 
 struct RTG3DReflection {
@@ -275,6 +283,7 @@ struct RTG3DProvider {
     APTR boardMemoryBase;
     APTR board;
     const struct RTG3DOperations* operations;
+    ULONG boardNumber;
 };
 
 struct RTG3DBinding {
